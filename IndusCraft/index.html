@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#faf7f1">
+  <meta name="description" content="IndusCraft studies how AI agents follow industrial manuals when field conditions change. Explore the benchmark, try an inspection, and compare self-evolving workflows.">
+  <title>IndusCraft: Adapting Agent Workflows to Professional Tasks with Self-Evolving Harnesses</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="preload" as="image" href="assets/manuals.webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="document" viewBox="0 0 24 24"><path d="M14 2.5H5a1 1 0 0 0-1 1v17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-12z M14 2.5v6h6M8 12.5h8M8 16.5h6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M4 14v6h6m-6 0 7-7"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></symbol>
+  <symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8.4" ry="3.5"/><path d="M3.6 5.5v13a8.4 3.5 0 0 0 16.8 0v-13M3.6 12a8.4 3.5 0 0 0 16.8 0"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<a href="#benchmark" class="skip">Skip to the project</a>
+<header id="top">
+  <div class="hero">
+    <div class="lockup">
+      <h1><img src="assets/induscraft.svg" alt="IndusCraft" class="brand" width="1060" height="186">
+        <span>Adapting Agent Workflows to Professional Tasks <br>with Self-Evolving Harnesses</span></h1>
+      <div class="actions">
+        <button class="btn primary" data-open="abstract"><svg class="icon"><use href="#document"/></svg>Read abstract</button>
+        <a class="btn text-btn" href="#inspection">Try an example <svg class="icon"><use href="#down"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="authors wrap">
+    <p><span>Haozhe Luo</span> <span>Shize Liang</span> <span>Huihuang Lv</span> <span>Yanhong Wu</span> <span>Yi Li</span> <span>Jiafei Wu</span> <span>Zhe Liu</span> <span>Xiaogang Xu<sup>*</sup></span></p>
+    <div>Zhejiang University <span><sup>*</sup> Corresponding author</span></div>
+  </div>
+</header>
+
+<nav aria-label="Project sections" class="nav">
+  <div class="wrap nav-row">
+    <a href="#top" class="home" aria-label="IndusCraft, back to top"><img src="assets/induscraft.svg" alt="" width="114" height="20"></a>
+    <div class="links">
+      <a href="#benchmark">Benchmark</a><a href="#inspection">Example</a><a href="#harness">Harness</a><a href="#results">Results</a><a href="#resources">Resources</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="wrap chapter" id="benchmark">
+    <p class="eyebrow">IndusCraft-Bench</p>
+    <div class="intro">
+      <h2>Can agents follow a manual as conditions change?</h2>
+      <p>We pair original ABB and FANUC manual pages with simulated work orders and measurements. An agent must find the applicable rule, justify its decision, and keep track of earlier findings. A dialogue counts as correct only if the agent gets every turn right.</p>
+    </div>
+    <figure class="paper-figure" id="figure-2">
+      <button type="button" data-open="figure" data-title="Figure 2 · IndusCraft-Bench" aria-label="Enlarge Figure 2, IndusCraft-Bench" aria-haspopup="dialog">
+        <img src="assets/benchmark.webp" width="2400" height="1073" loading="lazy" alt="Industrial manuals and simulated work orders for robot configuration, welding, camera calibration, electrical wiring and visual inspection.">
+        <span class="zoom"><svg class="icon"><use href="#expand"/></svg> Enlarge</span>
+      </button>
+      <figcaption class="caption"><strong>Figure 2.</strong> IndusCraft-Bench pairs industrial manuals with simulated field records. Its 188 dialogues span 1,058 turns.</figcaption>
+    </figure>
+    <dl class="stats">
+      <div><dt>Manual families</dt><dd>152</dd></div>
+      <div><dt>Single-turn questions</dt><dd>559</dd></div>
+      <div><dt>Multi-turn questions</dt><dd>188</dd></div>
+      <div><dt>Turns across dialogues</dt><dd>1,058</dd></div>
+    </dl>
+  </section>
+
+  <section id="inspection" class="wrap">
+    <div class="case" data-turn="1">
+      <div class="chart-head">
+        <h2>Do the cable lengths pass inspection?</h2>
+        <div class="switch" role="group" aria-label="Inspection turn">
+          <button type="button" data-turn="1" aria-pressed="true">Turn 1</button>
+          <button type="button" data-turn="2" aria-pressed="false">Turn 2</button>
+          <button type="button" data-turn="3" aria-pressed="false">Turn 3</button>
+        </div>
+      </div>
+      <div class="panels">
+        <div class="drawing">
+          <div class="print-row"><span>DeviceNet</span><span>500 kbit/s</span></div>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 275" font-family="Arial, sans-serif" fill="#102b43" role="img" aria-labelledby="dn-caption">
+  <title id="dn-caption">DeviceNet schematic with a 72 m flat trunk. Only selected branches are shown.</title>
+  <defs>
+    <g id="dn-end" stroke="#102b43" stroke-linejoin="round" stroke-width="1.45">
+      <path d="M-5-8H6L10-5V5L6 8H-5Z" fill="#c9d8e3"/>
+      <path d="M-5-7H6L8-5H-5" fill="#fff" stroke="none"/>
+      <rect x="-9" y="-10" width="6" height="20" rx="1.2" fill="#57778e"/>
+      <rect x="6" y="-8" width="5" height="16" rx="1" fill="#edf5fb"/>
+      <path d="M0-5V5M3-5V5" stroke-width="1"/>
+    </g>
+    <g id="dn-plug" stroke="#102b43" stroke-width="1.4" stroke-linejoin="round">
+      <path d="M-4-15H4V-11L6-9V-4H8V0H-8V-4H-6V-9L-4-11Z" fill="#d0e0ea"/>
+      <path d="M-6-4H6M-3-9V-5M0-9V-5M3-9V-5" stroke-width="1"/>
+    </g>
+    <g id="dn-tap" stroke="#102b43" stroke-linejoin="round">
+      <path d="M-17-7H17V7H-17Z" fill="#d3e0e9" stroke-width="1.35"/>
+      <path d="M-11-10H11V9H6V15H-6V9H-11Z" fill="#f5faff" stroke-width="1.6"/>
+      <path d="M-10 6H10V8H-10ZM-5 10H5V14H-5Z" fill="#bfd2e4" stroke="none"/>
+      <path d="M-6 10H6M-6 13H6" stroke-width="1.15"/>
+      <path d="M-6-.5H6M0-.5V5" fill="none" stroke="#0a5dd8" stroke-width="3"/>
+    </g>
+    <g id="dn-slice" stroke="#102b43" stroke-width="1.3" stroke-linejoin="round">
+      <rect width="15" height="51" rx="1.5" fill="#e4edf3"/>
+      <path d="M2 2H13V9H2Z" fill="#477390" stroke="none"/>
+      <path d="M3 5.5H6" stroke="#cbf2ed" stroke-width="2"/>
+      <path d="M3 13H12V47H3Z" fill="#c2d4e2" stroke-width="1"/>
+      <path d="M6 17H9M6 22H9M6 27H9M6 32H9M6 37H9M6 42H9" stroke-width="2.7" stroke-linecap="round"/>
+    </g>
+    <g id="dn-jack">
+      <circle r="6.1" fill="#bccfdc" stroke="#102b43" stroke-width="1.2"/>
+      <circle r="4.1" fill="#102b43"/>
+      <path d="M-1.7-1.5H1.7M-1.7 1.5H1.7" stroke="#ebf5fc" stroke-width="1.4" stroke-dasharray="1.1 1.2"/>
+    </g>
+  </defs>
+
+  <!-- Trunk and measurement -->
+  <g fill="#0a5dd8">
+    <path d="M29 54V14M571 54V14M36 23H225M375 23H564" stroke="#0a5dd8" stroke-width="1.25" fill="none"/>
+    <path d="M29 23L40 19.5V26.5ZM571 23L560 19.5V26.5Z"/>
+    <text x="238" y="29" font-size="16" fill="#102b43">Flat trunk</text>
+    <text x="318" y="30" font-size="21" font-weight="700">72 m</text>
+    <path d="M29 66H246M302 66H571" fill="none" stroke="#0a5dd8" stroke-width="9"/>
+    <path d="M29 64H246M302 64H571" fill="none" stroke="#76acff" stroke-width="1.5"/>
+    <path d="M29 70H246M302 70H571" fill="none" stroke="#15448b"/>
+    <circle cx="260" cy="66" r="2.7"/><circle cx="274" cy="66" r="2.7"/><circle cx="288" cy="66" r="2.7"/>
+  </g>
+  <use href="#dn-end" transform="translate(29 66)"/>
+  <use href="#dn-end" transform="translate(571 66) scale(-1 1)"/>
+
+  <!-- Selected branches; stage changes only the available measurements. -->
+  <g stroke="#37546c" stroke-width="4" fill="none">
+    <path d="M82 79V141M193 79V151M345 79V137M446 79V169"/>
+  </g>
+  <use href="#dn-tap" x="82" y="66"/>
+  <use href="#dn-tap" x="193" y="66"/>
+  <use href="#dn-tap" x="345" y="66"/>
+  <use href="#dn-tap" x="446" y="66"/>
+  <use href="#dn-plug" x="82" y="141"/>
+  <use href="#dn-plug" x="193" y="151"/>
+  <use href="#dn-plug" x="345" y="137"/>
+  <use href="#dn-plug" x="446" y="169"/>
+
+  <g class="step2" fill="#0a5dd8">
+    <path fill="none" stroke-width="4" stroke="#0a5dd8" d="M446 82V153"/>
+    <path d="M470 169H502M495 78V160" fill="none" stroke="#0a5dd8" stroke-width="1.25"/>
+    <path d="M495 71L491.5 82H498.5ZM495 169L491.5 158H498.5Z"/>
+    <text x="508" y="101" font-size="15" fill="#102b43">Longest<tspan x="508" dy="17">branch</tspan></text>
+    <text x="507" y="143" font-size="21" font-weight="700">5.8 m</text>
+  </g>
+
+  <!-- DIN rail and modular I/O -->
+  <g transform="translate(34 141)" stroke="#102b43" stroke-linejoin="round" stroke-width="1.55">
+    <path d="M-7 17H99V35H-7Z" fill="#d0dce6"/>
+    <path d="M-7 21H99M-7 31H99" fill="none" stroke-width="1"/>
+    <rect width="32" height="51" rx="2" fill="#f4f9fb"/>
+    <path d="M4 4H28V11H4Z" fill="#0a5dd8" stroke="none"/>
+    <path d="M7 7.5H10M13 7.5H16" stroke="#fff" stroke-width="2"/>
+    <path d="M5 16H27V35H5Z" fill="#b7ccdb"/>
+    <path d="M9 20H23V29H20V32H12V29H9Z" fill="#102b43"/>
+    <path d="M11 22H21" stroke="#c7dae8" stroke-dasharray="1 1.5" stroke-width="2.5"/>
+    <path d="M6 41H26M6 45H26" fill="none"/>
+    <use href="#dn-slice" x="32"/>
+    <use href="#dn-slice" x="47"/>
+    <use href="#dn-slice" x="62"/>
+    <use href="#dn-slice" x="77"/>
+  </g>
+
+  <!-- Drive -->
+  <g transform="translate(164 151)" stroke="#102b43" stroke-width="1.55" stroke-linejoin="round">
+    <rect width="58" height="63" rx="2.5" fill="#c4d6e2"/>
+    <path d="M5 0H49V63H5Z" fill="#f5f9fb"/>
+    <rect x="9" y="5" width="36" height="36" rx="2" fill="#2a4860"/>
+    <path d="M13 10H41V20H13Z" stroke="none" fill="#a1d1ff"/>
+    <path d="M16 13V17M19 13V17M22 13V17M25 13V17" stroke="#0a5dd8" stroke-width="1.5"/>
+    <circle cx="33" cy="30.5" r="6.3" fill="#e3edf4"/>
+    <path d="M33 30.5L36 27.5" stroke-width="2"/>
+    <path d="M14 27H22M14 33H22" stroke="#f1f7ff" stroke-width="3.2"/>
+    <path d="M11 47H43M11 52H43M11 57H43" stroke-width="2"/>
+    <path d="M53 7V55" stroke-dasharray="1.5 3" stroke-width="4"/>
+  </g>
+
+  <!-- Sealed field I/O block -->
+  <g transform="translate(323 137)" stroke="#102b43" stroke-width="1.55" stroke-linejoin="round">
+    <path d="M3 0H41L44 3V66L41 69H3L0 66V3Z" fill="#dae6ee"/>
+    <path d="M6 0V69M38 0V69" stroke-width="1.1"/>
+    <path d="M3 4V7M41 4V7M3 62V65M41 62V65" stroke-width="2"/>
+    <path d="M9 4H35V12H9Z" fill="#0a5dd8" stroke="none"/>
+    <path d="M12 8H15M18 8H21M24 8H27" stroke="#f4faff" stroke-width="2.5"/>
+    <use href="#dn-jack" x="14.5" y="22"/><use href="#dn-jack" x="29.5" y="22"/>
+    <use href="#dn-jack" x="14.5" y="39.5"/><use href="#dn-jack" x="29.5" y="39.5"/>
+    <use href="#dn-jack" x="14.5" y="57"/><use href="#dn-jack" x="29.5" y="57"/>
+  </g>
+
+  <!-- Motor with an integrated drive -->
+  <g transform="translate(446 169)" stroke="#102b43" stroke-width="1.55" stroke-linejoin="round">
+    <path d="M-21 45V50H-26V54H26V50H21V45" fill="#c2d3df"/>
+    <path d="M-32 14H-38L-44 20V39L-38 45H-32Z" fill="#d9e7f0"/>
+    <path d="M-40 22V37M-36 19V40" stroke-width="1.3"/>
+    <path d="M32 21H39V38H32ZM39 26H56V33H39Z" fill="#afc4d5"/>
+    <rect x="-33" y="12" width="65" height="35" rx="3" fill="#eaf3f9"/>
+    <path d="M-27 12V47M25 12V47M-26 42H24V46H-26Z" fill="#c5d7e8"/>
+    <path d="M-23 19H21M-23 24H21M-23 29H21M-23 34H21M-23 39H21" stroke="#365974" stroke-width="2.1"/>
+    <path d="M-16 0H16V13H-16Z" fill="#e5eff8"/>
+    <path d="M-13 5H2" stroke="#0a5dd8" stroke-width="4"/>
+    <circle cx="10" cy="6" r="1.8" fill="#102b43" stroke="none"/>
+    <path d="M-30 16V19M-30 40V43M28.5 16V19M28.5 40V43" stroke-width="2"/>
+  </g>
+
+  <text x="24" y="257" font-size="13" fill="#4c6478">Schematic · Some branches omitted</text>
+  <g class="step3" fill="#cf5419">
+    <path fill="none" stroke-width="4" stroke="#cf5419" d="M82 82V125M193 82V135M345 82V121M446 82V153"/>
+    <path d="M326 244H312L319 251L312 258H326" stroke="#cf5419" stroke-linejoin="round" stroke-width="2.3" fill="none"/>
+    <text x="336" y="257" font-size="15.5" font-weight="600">All branches combined</text>
+    <text x="570" y="258" text-anchor="end" font-size="21" font-weight="700">41 m</text>
+  </g>
+</svg>
+
+          <div class="print-row"><span>Network layout</span><span>Not to scale</span></div>
+        </div>
+        <div class="record">
+          <table>
+            <caption class="sr-only">Cable measurements reported so far and the limits in the manual</caption>
+            <thead><tr><th scope="col">Cable length</th><th scope="col">Measured</th><th scope="col">Limit</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Flat trunk</th><td>72 m</td><td>75 m</td></tr>
+              <tr><th scope="row">Longest branch</th><td id="longest">—</td><td>6 m</td></tr>
+              <tr><th scope="row">All branches combined</th><td id="combined">—</td><td>39 m</td></tr>
+            </tbody>
+          </table>
+          <div aria-live="polite" aria-atomic="true">
+            <p id="question">Does the flat trunk meet its length limit?</p>
+            <p class="feedback" id="feedback" hidden></p>
+          </div>
+          <div id="answers">
+            <button class="choice" data-choice="yes" type="button">Yes</button>
+            <button class="choice" data-choice="no" type="button">No</button>
+          </div>
+          <button class="btn primary compact" type="button" id="advance" hidden><span>Next turn</span> <svg class="icon"><use href="#next"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <p class="caption">Adapted from the first three turns of a five-turn task in Appendix B.3. Each turn adds a simulated measurement.</p>
+  </section>
+
+  <section id="harness" class="chapter wrap">
+    <p class="eyebrow">IndusCraft-Harness</p>
+    <div class="intro">
+      <h2>How does the workflow improve?</h2>
+      <p>Each model revises its own instructions and code over five rounds. It uses execution traces and grading feedback to decide when to consult the manual, what to remember, and how to verify a draft. Model weights stay fixed.</p>
+    </div>
+    <figure class="paper-figure" id="figure-3">
+      <button type="button" data-open="figure" data-title="Figure 3 · IndusCraft-Harness" aria-label="Enlarge Figure 3, IndusCraft-Harness" aria-haspopup="dialog">
+        <img src="assets/harness.png" width="1815" height="844" loading="lazy" alt="Single-turn review checklist and six editable multi-turn components, with a five-round feedback loop.">
+        <span class="zoom"><svg class="icon"><use href="#expand"/></svg> Enlarge</span>
+      </button>
+      <figcaption class="caption"><strong>Figure 3.</strong> The single-turn harness edits a review checklist. The multi-turn harness can also change how it gathers evidence and updates its notes.</figcaption>
+    </figure>
+  </section>
+
+  <section class="results chapter" id="results">
+    <div class="wrap">
+      <p class="eyebrow">Experimental results</p>
+      <div class="intro">
+        <h2>How well do base models follow the manual?</h2>
+        <p>All five models scored lower on multi-turn questions. GPT-5.6 Sol led both formats, answering <strong>84.08%</strong> of single-turn questions correctly and getting every turn right in <strong>61.70%</strong> of dialogues.</p>
+      </div>
+      <figure class="paper-figure" id="figure-1">
+        <button type="button" data-open="figure" data-title="Figure 1 · Base model accuracy" aria-label="Enlarge Figure 1, Base model accuracy" aria-haspopup="dialog">
+          <img src="assets/base-models.png" width="2401" height="933" loading="lazy" alt="Single-turn and multi-turn accuracy for five models. All ten values are available in the table below.">
+          <span class="zoom"><svg class="icon"><use href="#expand"/></svg> Enlarge</span>
+        </button>
+        <figcaption class="caption"><strong>Figure 1.</strong> Base model accuracy without a harness on all 559 single-turn and 188 multi-turn questions.</figcaption>
+      </figure>
+      <details class="comparison base-table">
+        <summary>View scores as a table</summary>
+        <table>
+          <caption class="sr-only">Full benchmark accuracy for direct answers. Figure 1.</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Single-turn</th><th scope="col">Multi-turn</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">GPT-5.6 Sol</th><td>84.08%</td><td>61.70%</td></tr>
+            <tr><th scope="row">DeepSeek V4.1 Flash</th><td>82.65%</td><td>55.85%</td></tr>
+            <tr><th scope="row">GLM-5.3-Flash</th><td>80.68%</td><td>43.09%</td></tr>
+            <tr><th scope="row">Gemini 3.8 Flash</th><td>71.38%</td><td>31.38%</td></tr>
+            <tr><th scope="row">Qwen3.7-Flash</th><td>58.32%</td><td>20.74%</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <div class="intro">
+        <h2>What changes after five rounds?</h2>
+        <p id="multi-finding">GLM-5.3-Flash showed the largest multi-turn gain. With its initial harness, it answered <strong>44 of 94</strong> test dialogues correctly. With its evolved harness, it answered <strong>67 of 94</strong> correctly.</p>
+        <p id="single-finding" hidden>DeepSeek V4.1 Flash showed the largest single-turn gain. It answered <strong>232 of 279</strong> test questions correctly with its initial harness and <strong>240 of 279</strong> with its evolved harness.</p>
+      </div>
+      <div class="results-box">
+        <div class="chart-head">
+          <h3>Question-level accuracy</h3>
+          <div class="switch" aria-label="Compare accuracy by task format" role="group">
+            <button type="button" data-metric="multi" aria-pressed="true">Multi-turn</button>
+            <button type="button" data-metric="single" aria-pressed="false">Single-turn</button>
+          </div>
+        </div>
+        <div class="legend"><span>Initial harness · H₀</span><span>Evolved harness · H₅</span></div>
+        <div id="scores" aria-live="polite" aria-atomic="true"></div>
+        <p class="caption" id="sample"></p>
+      </div>
+      <details class="comparison">
+        <summary>Can one model learn from another model’s experience?</summary>
+        <p>On the 94 multi-turn test questions, GLM scored higher after learning from Qwen’s or DeepSeek’s execution traces than it did when running either model’s frozen harness directly. The result depends on the source and the transfer setup. GLM was the only target model tested.</p>
+        <table>
+          <caption class="sr-only">GLM multi-turn test accuracy by source and transfer method. Table 3.</caption>
+          <thead><tr><th scope="col">Experience source</th><th scope="col">Frozen harness</th><th scope="col">Condensed traces</th><th scope="col">Extended traces</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Qwen</th><td>32.98%</td><td>64.89%</td><td>41.49%</td></tr>
+            <tr><th scope="row">DeepSeek</th><td>32.98%</td><td>54.26%</td><td>60.64%</td></tr>
+          </tbody>
+        </table>
+        <p class="caption">Table 3. The trace settings differed in case selection. Errors involving the length limit for notes also affected the frozen harnesses.</p>
+      </details>
+    </div>
+  </section>
+  <section class="chapter wrap resources" id="resources">
+    <div>
+      <p class="eyebrow">Resources</p>
+      <h2>Paper, code and data</h2>
+      <p>We plan to release the benchmark, harness implementation and evaluation code upon paper acceptance.</p>
+    </div>
+    <div class="resource-list">
+      <button data-open="abstract"><svg class="icon"><use href="#document"/></svg>Paper <span>Read abstract <svg class="icon"><use href="#next"/></svg></span></button>
+      <div><svg class="icon"><use href="#code"/></svg>Code <span>Coming soon</span></div>
+      <div><svg class="icon"><use href="#data"/></svg>Dataset <span>Coming soon</span></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>IndusCraft · Zhejiang University</p>
+    <p>Offline research only. Qualified personnel should verify any recommendations before use.</p>
+    <a href="#top" aria-label="Back to top"><svg class="icon"><use href="#down"/></svg></a>
+  </div>
+</footer>
+
+<dialog id="abstract" aria-labelledby="abstract-title">
+  <form method="dialog"><button class="close" aria-label="Close abstract"><svg class="icon"><use href="#close"/></svg></button></form>
+  <p class="eyebrow">IndusCraft</p><h2 id="abstract-title">Abstract</h2>
+  <p>In industrial settings, agents must not only adapt to changing conditions but also follow the specified technical requirements. Can agents correctly understand these requirements and consistently apply them in practice?</p>
+  <p>To answer this question, we built <strong>IndusCraft-Bench</strong>, a multimodal benchmark comprising 559 single-turn and 188 multi-turn questions based on technical manuals and simulated field records. Among five multimodal language models, GPT-5.6 Sol performed best, answering 84.08% of single-turn questions correctly but only 61.70% of multi-turn questions.</p>
+  <p>To this end, we introduce <strong>IndusCraft-Harness</strong>, a modular self-evolving framework that enables models to independently refine their strategies for evidence gathering, cross-turn memory, and answer verification, adapting their workflows to the demands of professional tasks. After a few rounds, multiple models achieved higher accuracy on both tasks. The largest gain for a single model was 24.47 percentage points.</p>
+  <p>We also found that one model's execution traces and the feedback it received can guide another model's self-improvement. Models can thus share domain experience even when their workflows transfer poorly.</p>
+  <!-- local-paper -->
+</dialog>
+<dialog id="figure" aria-labelledby="figure-title">
+  <div class="viewer-tools">
+    <h3 id="figure-title"></h3>
+    <button type="button" id="resize-figure">Zoom in</button>
+    <form method="dialog"><button class="close" aria-label="Close diagram"><svg class="icon"><use href="#close"/></svg></button></form>
+  </div>
+  <div tabindex="0" class="scroll-figure"></div>
+</dialog>
+</body>
+</html>
