@@ -7,10 +7,23 @@
     <meta name="description" content="Personal homepage of Haozhe Luo (罗昊哲).">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="assets/files/fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
     <style>
+      /* Locally served subsets of Source Sans 3 and Noto Sans SC. */
+      @font-face {
+        font-family: "Luo Sans";
+        src: url("assets/files/fonts/latin.woff2") format("woff2");
+        font-weight: 200 900;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Luo Chinese";
+        src: url("assets/files/fonts/zh.woff2") format("woff2");
+        font-weight: 500;
+        font-display: swap;
+      }
+
       :root {
         --bg: #ffffff;
         --bg-soft: #f8f9fc;
@@ -23,7 +36,7 @@
         --accent-soft: #e8f0fe;
         --radius-lg: 24px;
         --radius-md: 16px;
-        --font: "Outfit", "Helvetica Neue", Arial, sans-serif;
+        --font: "Luo Sans", "Luo Chinese", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
         --shadow-soft: 0 18px 40px -24px rgba(18, 19, 23, .22);
         --nav-h: 56px;
       }
@@ -92,104 +105,60 @@
       }
 
       .wrap-wide {
-        max-width: 1120px;
+        max-width: 1200px;
       }
 
       .nav {
+        --pill-height: 42px;
         position: fixed;
         top: 0;
         right: 0;
         left: 0;
         z-index: 100;
-        height: var(--nav-h);
-        isolation: isolate;
-      }
-
-      .nav-blur {
-        position: absolute;
-        top: 0;
-        right: 0;
-        left: 0;
-        z-index: -1;
-        height: calc(var(--nav-h) + 52px);
-        overflow: hidden;
-        pointer-events: none;
-      }
-
-      .nav-blur-layer {
-        position: absolute;
-        inset: 0;
-        background: transparent;
-        -webkit-backdrop-filter: blur(var(--nav-blur));
-        backdrop-filter: blur(var(--nav-blur));
-        -webkit-mask-repeat: no-repeat;
-        mask-repeat: no-repeat;
-        -webkit-mask-size: 100% 100%;
-        mask-size: 100% 100%;
-      }
-
-      .nav-blur-layer--1 {
-        --nav-blur: 3px;
-        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 38%, #000 58%, #000 70%, transparent 88%, transparent 100%);
-        mask-image: linear-gradient(to bottom, transparent 0%, transparent 38%, #000 58%, #000 70%, transparent 88%, transparent 100%);
-      }
-
-      .nav-blur-layer--2 {
-        --nav-blur: 6px;
-        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, #000 36%, #000 52%, transparent 74%, transparent 100%);
-        mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, #000 36%, #000 52%, transparent 74%, transparent 100%);
-      }
-
-      .nav-blur-layer--3 {
-        --nav-blur: 10px;
-        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 28%, transparent 58%, transparent 100%);
-        mask-image: linear-gradient(to bottom, #000 0%, #000 28%, transparent 58%, transparent 100%);
-      }
-
-      .nav-blur-layer--4 {
-        --nav-blur: 16px;
-        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 16%, transparent 42%, transparent 100%);
-        mask-image: linear-gradient(to bottom, #000 0%, #000 16%, transparent 42%, transparent 100%);
-      }
-
-      .nav-blur-layer--5 {
-        --nav-blur: 22px;
-        -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 22%, transparent 100%);
-        mask-image: linear-gradient(to bottom, #000 0%, transparent 22%, transparent 100%);
-      }
-
-      .nav-blur-fade {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          to bottom,
-          rgba(255, 255, 255, .9) 0%,
-          rgba(255, 255, 255, .55) 28%,
-          rgba(255, 255, 255, .18) 52%,
-          rgba(255, 255, 255, 0) 78%,
-          rgba(255, 255, 255, 0) 100%
-        );
+        padding-top: max(clamp(14px, 2vh, 20px), env(safe-area-inset-top));
+        background: linear-gradient(to bottom, var(--bg) 32%, transparent);
         pointer-events: none;
       }
 
       .nav-inner {
         position: relative;
-        z-index: 1;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        max-width: 1120px;
-        height: var(--nav-h);
-        margin: 0 auto;
-        padding: 0 28px;
+      }
+
+      .nav-logo,
+      .nav-links,
+      .nav-toggle {
+        height: var(--pill-height);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--bg);
+        background: color-mix(in srgb, var(--bg) 92%, transparent);
+        box-shadow: 0 3px 5px -4px rgba(18, 19, 23, .08), 0 10px 24px -12px rgba(18, 19, 23, .12);
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
+        pointer-events: auto;
       }
 
       .nav-logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 1px 16px 0;
         color: var(--ink);
-        font-size: 14.5px;
-        font-weight: 500;
-        letter-spacing: -.01em;
+        font-size: 16px;
+        font-weight: 660;
+        letter-spacing: -.02em;
         line-height: 1.2;
+        white-space: nowrap;
+      }
+
+      .nav-logo [lang="zh-CN"] {
+        color: var(--ink-soft);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: .035em;
       }
 
       .nav-logo:hover {
@@ -201,13 +170,8 @@
         display: none;
         align-items: center;
         justify-content: center;
-        width: 42px;
-        height: 42px;
-        margin-right: -8px;
-        padding: 10px;
-        border: none;
-        border-radius: 10px;
-        background: transparent;
+        width: var(--pill-height);
+        padding: 0;
         color: var(--ink);
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
@@ -263,46 +227,36 @@
       .nav-links {
         display: flex;
         align-items: center;
-        gap: 24px;
+        gap: 2px;
+        padding: 0 5px;
       }
 
       .nav-links a {
-        position: relative;
-        padding: 6px 0;
+        display: flex;
+        align-items: center;
+        min-height: 30px;
+        padding: 2px 12px 0;
+        border-radius: 999px;
         color: var(--ink-soft);
-        font-size: 13px;
-        font-weight: 400;
-        letter-spacing: .01em;
-        transition: color .2s;
+        font-size: 14px;
+        font-weight: 530;
+        line-height: 1.25;
+        transition: color .2s, background-color .2s;
       }
 
-      .nav-links a:hover,
-      .nav-links a.is-active {
+      .nav-links a:hover {
         color: var(--ink);
+        background: var(--bg-soft);
         text-decoration: none;
       }
 
-      .nav-links a::after {
-        content: "";
-        position: absolute;
-        right: 0;
-        bottom: 2px;
-        left: 0;
-        height: 1.5px;
-        border-radius: 1px;
+      .nav-links a.is-active {
         background: var(--ink);
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform .25s cubic-bezier(.2, .7, .3, 1);
-      }
-
-      .nav-links a:hover::after,
-      .nav-links a.is-active::after {
-        transform: scaleX(1);
+        color: var(--bg);
       }
 
       .intro {
-        padding: calc(var(--nav-h) + 72px) 0 68px;
+        padding: calc(var(--nav-h) + 48px) 0 56px;
       }
 
       .intro-grid {
@@ -316,50 +270,44 @@
         display: flex;
         flex-direction: column;
         min-width: 0;
-        min-height: 100%;
-      }
-
-      .eyebrow {
-        color: var(--accent);
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: .12em;
-        line-height: 1.3;
-        text-transform: uppercase;
       }
 
       .intro h1 {
-        margin-top: 10px;
-        font-size: clamp(38px, 4.8vw, 56px);
-        font-weight: 400;
-        letter-spacing: -.035em;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: .24em;
+        font-size: clamp(38px, 4.8vw, 54px);
+        font-weight: 660;
+        letter-spacing: -.025em;
         line-height: 1.05;
       }
 
       .intro h1 .cn {
         color: var(--ink-faint);
-        font-size: .55em;
-        font-weight: 300;
+        font-size: max(15px, .4em);
+        font-weight: 500;
         letter-spacing: .02em;
+        white-space: nowrap;
       }
 
       .intro-interests {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 10px 14px;
         margin-top: 20px;
       }
 
       .intro-interests span {
         display: inline-flex;
         align-items: center;
-        min-height: 30px;
-        padding: 6px 11px;
+        min-height: 36px;
+        padding: 7px 16px;
         border: 1px solid var(--line);
         border-radius: 999px;
         background: var(--bg-soft);
         color: var(--ink-soft);
-        font-size: 12.5px;
+        font-size: 16px;
         font-weight: 500;
         letter-spacing: .01em;
         line-height: 1.2;
@@ -404,62 +352,63 @@
         line-height: 1.3;
       }
 
-      .intro-lead {
-        margin-top: 36px;
-        margin-bottom: 20px;
-        font-size: clamp(22px, 2.8vw, 32px);
-        font-weight: 300;
-        letter-spacing: -.025em;
-        line-height: 1.25;
+      .intro-bio {
+        margin-top: 20px;
+        color: var(--ink-soft);
+        font-size: 17px;
+        line-height: 1.5;
+        text-wrap: balance;
       }
 
-      .intro-bio {
-        max-width: 720px;
-        margin-top: 24px;
-        color: var(--ink-soft);
-        font-size: 15px;
-        font-weight: 300;
-        line-height: 1.72;
-        letter-spacing: .005em;
+      .intro-bio p + p {
+        margin-top: 10px;
+      }
+
+      .intro-lead {
+        color: var(--ink);
+        font-size: clamp(19px, 1.6vw, 22px);
+        font-weight: 500;
+        letter-spacing: -.015em;
+        line-height: 1.32;
       }
 
       .intro-actions {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 8px 12px;
-        margin-top: 16px;
+        gap: 8px 24px;
+        margin-top: 18px;
       }
 
-      .intro-actions a,
+      .intro-actions > a,
       .intro-actions .email-trigger {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        padding: 0;
-        border: none;
+        gap: 8px;
+        padding: 4px 0;
+        border: 0;
         background: transparent;
-        color: var(--ink-soft);
+        color: var(--accent);
         cursor: pointer;
         font-family: inherit;
-        font-size: 13px;
+        font-size: 16px;
         font-weight: 500;
         line-height: 1.4;
-        text-decoration: none;
-        transition: color .2s;
+        text-decoration: underline 1px #b6bac2;
+        text-underline-offset: 4px;
+        transition: text-decoration-color .2s;
       }
 
-      .intro-actions a:hover,
-      .intro-actions .email-trigger:hover {
-        color: var(--ink);
-        text-decoration: none;
+      .intro-actions > a:is(:hover, :focus-visible),
+      .intro-actions .email-trigger:is(:hover, :focus-visible, [aria-expanded="true"]) {
+        text-decoration-color: currentColor;
       }
 
-      .intro-actions a img,
+      .intro-actions > a img,
       .intro-actions .email-trigger img {
         display: block;
-        width: 18px;
-        height: 18px;
+        width: 21px;
+        height: 21px;
         flex-shrink: 0;
         object-fit: contain;
       }
@@ -546,7 +495,6 @@
       .intro-side {
         display: flex;
         width: 220px;
-        align-self: stretch;
         flex-direction: column;
         justify-self: end;
       }
@@ -584,17 +532,18 @@
 
       .sec-head {
         display: flex;
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 4px;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 12px;
         margin-bottom: 20px;
       }
 
       .sec-title {
-        font-size: clamp(28px, 3.4vw, 40px);
-        font-weight: 400;
-        letter-spacing: -.035em;
-        line-height: 1.08;
+        font-size: clamp(28px, 3.1vw, 35px);
+        font-weight: 660;
+        letter-spacing: -.02em;
+        line-height: 1.15;
       }
 
       .sec-kicker {
@@ -618,14 +567,14 @@
 
       .news-date {
         color: var(--ink-faint);
-        font-size: 12px;
+        font-size: 14px;
         font-weight: 500;
         letter-spacing: .02em;
       }
 
       .news-content {
         color: var(--ink-soft);
-        font-size: 13.5px;
+        font-size: 16px;
         line-height: 1.5;
       }
 
@@ -634,58 +583,63 @@
         font-weight: 600;
       }
 
-      .edu-list {
+      .edu-list,
+      .exp-list {
         display: flex;
         flex-direction: column;
         list-style: none;
         border-top: 1px solid var(--line);
       }
 
-      .edu-item {
+      .edu-item,
+      .exp-item {
         display: grid;
-        grid-template-columns: 260px minmax(0, 1fr) auto;
-        gap: 28px;
+        grid-template-columns: clamp(148px, 18vw, 210px) minmax(0, 1fr) auto;
+        gap: clamp(16px, 2vw, 24px);
         align-items: center;
         padding: 18px 0;
         border-bottom: 1px solid var(--line-soft);
       }
 
-      .edu-logo-box {
+      .edu-logo-box,
+      .exp-logo-box {
         display: flex;
         align-items: center;
         justify-content: flex-start;
-        width: 260px;
         min-width: 0;
-        overflow: visible;
       }
 
-      .edu-logo-box img {
+      .edu-logo-box img,
+      .exp-logo-box img {
         width: auto;
-        max-width: 250px;
+        max-width: 100%;
         max-height: 82px;
         height: auto;
         object-fit: contain;
         object-position: left center;
       }
 
-      .edu-main {
+      .edu-main,
+      .exp-main {
         min-width: 0;
       }
 
-      .edu-school {
+      .edu-school,
+      .exp-org {
         color: var(--ink);
-        font-size: 17px;
+        font-size: 18px;
         font-weight: 500;
-        letter-spacing: -.015em;
+        letter-spacing: -.005em;
         line-height: 1.35;
       }
 
       .edu-dept,
       .edu-degree,
-      .edu-meta {
+      .edu-meta,
+      .exp-role {
         margin-top: 4px;
         color: var(--ink-soft);
-        font-size: 13.5px;
+        font-size: 15.5px;
         line-height: 1.5;
       }
 
@@ -695,118 +649,91 @@
 
       .edu-degree {
         color: var(--ink-faint);
-        font-size: 13px;
+        font-size: 15px;
       }
 
-      .edu-side {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 4px;
-        color: var(--ink-faint);
-        font-size: 12.5px;
-        font-weight: 500;
-        letter-spacing: .04em;
-        line-height: 1.4;
-        text-align: right;
-        white-space: nowrap;
-      }
-
-      .edu-place {
-        font-weight: 400;
-        letter-spacing: .01em;
-      }
-
-      .exp-list {
-        display: flex;
-        flex-direction: column;
-        list-style: none;
-        border-top: 1px solid var(--line);
-      }
-
-      .exp-item {
-        display: grid;
-        grid-template-columns: 260px minmax(0, 1fr) auto;
-        gap: 28px;
-        align-items: center;
-        padding: 18px 0;
-        border-bottom: 1px solid var(--line-soft);
-      }
-
-      .exp-logo-box {
-        display: flex;
-        align-items: center;
-        justify-content: flex-start;
-        width: 260px;
-        min-width: 0;
-        overflow: visible;
-      }
-
-      .exp-logo-box img {
-        width: auto;
-        max-width: 250px;
-        max-height: 82px;
-        height: auto;
-        object-fit: contain;
-        object-position: left center;
-      }
-
-      .exp-main {
-        min-width: 0;
-      }
-
+      .edu-side,
       .exp-side {
         display: flex;
         flex-direction: column;
         align-items: flex-end;
         gap: 4px;
         color: var(--ink-faint);
-        font-size: 12.5px;
+        font-size: 14px;
         font-weight: 500;
-        letter-spacing: .04em;
+        letter-spacing: .01em;
         line-height: 1.4;
         text-align: right;
         white-space: nowrap;
       }
 
-      .exp-org {
-        color: var(--ink);
-        font-size: 17px;
-        font-weight: 500;
-        letter-spacing: -.015em;
-        line-height: 1.35;
-      }
-
-      .exp-role {
-        margin-top: 4px;
-        color: var(--ink-soft);
-        font-size: 13.5px;
-        line-height: 1.5;
-      }
-
-      .exp-advisor {
-        margin-top: 4px;
-        color: var(--ink-faint);
-        font-size: 12.5px;
-        line-height: 1.5;
-      }
-
+      .edu-place,
       .exp-place {
         font-weight: 400;
         letter-spacing: .01em;
       }
 
+      .exp-advisor {
+        margin-top: 4px;
+        color: var(--ink-faint);
+        font-size: 14.5px;
+        line-height: 1.5;
+      }
+
       .scholar-link {
-        color: var(--accent);
-        font-size: 13px;
+        margin-left: auto;
+        color: var(--ink-faint);
+        font-size: 15px;
         font-weight: 500;
         line-height: 1.5;
-        margin-top: 4px;
         white-space: nowrap;
       }
 
-      .pub-group {
-        margin-top: 18px;
+      .scholar-link:hover {
+        color: var(--accent);
+      }
+
+      .pub-index {
+        display: none;
+      }
+
+      @media (min-width: 1520px) {
+        #publications .wrap {
+          position: relative;
+        }
+
+        .pub-index {
+          display: block;
+          position: absolute;
+          inset: 0 auto 0 100%;
+          width: max-content;
+        }
+
+        .pub-index nav {
+          position: sticky;
+          top: calc(50vh - 42px);
+        }
+
+        .pub-index a {
+          display: block;
+          padding: 4px 0 4px 12px;
+          border-left: 2px solid var(--line);
+          color: var(--ink-faint);
+          font-size: 14px;
+          font-weight: 500;
+          line-height: 1.4;
+        }
+
+        .pub-index a:hover,
+        .pub-index a.is-active {
+          border-color: var(--accent);
+          color: var(--accent);
+          text-decoration: none;
+        }
+      }
+
+      .pub-group + .pub-group {
+        margin-top: 22px;
       }
 
       .pub-group-head {
@@ -814,16 +741,15 @@
         align-items: baseline;
         gap: 12px;
         flex-wrap: wrap;
-        padding: 6px 0 12px;
-        margin-bottom: 4px;
-        border-bottom: 2px solid var(--ink);
+        padding-bottom: 5px;
+        border-bottom: 1px solid var(--line);
       }
 
       .pub-group-title {
         color: var(--ink);
-        font-size: clamp(22px, 2.4vw, 28px);
-        font-weight: 500;
-        letter-spacing: -.025em;
+        font-size: clamp(21px, 2.2vw, 25px);
+        font-weight: 640;
+        letter-spacing: -.02em;
         line-height: 1.15;
       }
 
@@ -843,33 +769,32 @@
 
       .pub-item {
         display: grid;
-        grid-template-columns: 160px minmax(0, 1fr);
-        gap: 16px;
+        grid-template-columns: 142px minmax(0, 1fr);
+        gap: 18px;
         align-items: center;
-        padding: 12px 10px;
+        padding: 14px 0;
         border-bottom: 1px solid var(--line-soft);
       }
 
-      .pub-item--lead {
-        background: color-mix(in srgb, var(--accent) 5%, transparent);
-        box-shadow: inset 2px 0 0 color-mix(in srgb, var(--accent) 40%, transparent);
+      .pub-item--lead .pub-title::before {
+        content: "★";
+        margin-right: .3em;
+        color: var(--accent);
       }
 
       .pub-thumb {
-        width: 160px;
-        flex-shrink: 0;
+        aspect-ratio: 16 / 9;
         overflow: hidden;
-        border-radius: 10px;
-        background: var(--bg-soft);
-        box-shadow: 0 0 0 1px var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        box-shadow: 0 0 0 1px var(--line), 0 1px 3px rgb(18 19 23 / 7%);
       }
 
       .pub-thumb-placeholder {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 160px;
-        min-height: 80px;
+        height: 100%;
         padding: 10px;
         color: var(--ink-faint);
         font-size: 10px;
@@ -880,8 +805,8 @@
       .pub-thumb img,
       .pub-thumb video {
         display: block;
-        width: 160px;
-        height: auto;
+        width: 100%;
+        height: 100%;
         object-fit: contain;
       }
 
@@ -891,17 +816,17 @@
 
       .pub-title {
         color: var(--ink);
-        font-size: 16px;
-        font-weight: 500;
-        letter-spacing: -.015em;
-        line-height: 1.3;
+        font-size: 17px;
+        font-weight: 640;
+        letter-spacing: -.005em;
+        line-height: 1.22;
       }
 
       .pub-authors {
-        margin-top: 4px;
+        margin-top: 2px;
         color: var(--ink-faint);
-        font-size: 12.5px;
-        line-height: 1.45;
+        font-size: 14.5px;
+        line-height: 1.32;
       }
 
       .pub-authors .self {
@@ -915,16 +840,16 @@
         padding: 0;
         border: none;
         background: none;
-        color: var(--ink);
+        color: inherit;
         cursor: pointer;
         font: inherit;
-        font-size: 12px;
-        font-weight: 500;
+        font-weight: 400;
         text-decoration: none;
         white-space: nowrap;
       }
 
       .pub-authors-detail-btn:hover {
+        color: var(--accent);
         text-decoration: underline;
         text-underline-offset: 2px;
       }
@@ -935,17 +860,14 @@
       }
 
       .pub-venue {
-        margin-top: 4px;
-        color: var(--ink-soft);
-        font-size: 11.5px;
-        line-height: 1.35;
+        color: var(--ink-faint);
+        font-weight: 500;
       }
 
       .pub-award {
-        margin-top: 4px;
-        color: var(--ink);
-        font-size: 11.5px;
-        font-weight: 500;
+        margin-top: 3px;
+        color: var(--ink-soft);
+        font-size: 14.5px;
         line-height: 1.35;
       }
 
@@ -955,47 +877,24 @@
       }
 
       .venue-name {
-        color: var(--accent);
-        font-size: inherit;
+        color: var(--ink);
         font-weight: 600;
-        letter-spacing: .05em;
-        text-transform: uppercase;
       }
 
       .pub-links {
         display: flex;
         flex-wrap: wrap;
         align-items: baseline;
-        gap: 2px 0;
-        margin-top: 6px;
+        gap: 2px 11px;
+        margin-top: 3px;
+        font-size: 14.5px;
+        line-height: 1.35;
       }
 
       .pub-link {
-        font-size: 12.5px;
         font-weight: 500;
-        padding: 0 10px 0 0;
-        border: none;
-        border-radius: 0;
-        color: var(--ink);
-        background: transparent;
-        letter-spacing: .01em;
-        text-decoration: underline;
-        text-decoration-color: color-mix(in srgb, var(--ink) 22%, transparent);
-        text-decoration-thickness: 1px;
+        white-space: nowrap;
         text-underline-offset: 3px;
-        transition: color .15s ease, text-decoration-color .15s ease;
-      }
-
-      .pub-link + .pub-link {
-        padding-left: 10px;
-        border-left: 1px solid var(--line);
-      }
-
-      .pub-link:hover {
-        color: var(--ink);
-        text-decoration-color: var(--ink);
-        background: transparent;
-        border-color: var(--line);
       }
 
       .prog-more {
@@ -1011,15 +910,15 @@
         padding: 8px 0;
         border-bottom: 1px solid var(--line-soft);
         color: var(--ink-soft);
-        font-size: 13.5px;
+        font-size: 15.5px;
         line-height: 1.45;
       }
 
       .p-year {
         color: var(--ink-faint);
-        font-size: 12px;
+        font-size: 14px;
         font-weight: 500;
-        letter-spacing: .04em;
+        letter-spacing: .01em;
       }
 
       footer {
@@ -1041,14 +940,14 @@
       }
 
       .reveal {
-        opacity: 0;
-        transform: translateY(16px);
         transition: opacity .8s cubic-bezier(.2, .7, .3, 1), transform .8s cubic-bezier(.2, .7, .3, 1);
       }
 
-      .reveal.visible {
-        opacity: 1;
-        transform: none;
+      @media (prefers-reduced-motion: no-preference) {
+        .reveal.pending {
+          opacity: 0;
+          transform: translateY(16px);
+        }
       }
 
       .reveal-d1 {
@@ -1064,8 +963,7 @@
       }
 
       @media (max-width: 960px) {
-        .wrap,
-        .nav-inner {
+        .wrap {
           padding-right: 22px;
           padding-left: 22px;
         }
@@ -1082,28 +980,29 @@
       }
 
       @media (max-width: 860px) {
+        .nav {
+          --pill-height: 40px;
+          padding-top: max(12px, env(safe-area-inset-top));
+        }
+
         .nav-toggle {
           display: inline-flex;
         }
 
         .nav-links {
           position: absolute;
-          top: var(--nav-h);
-          right: 0;
-          left: 0;
+          top: calc(100% + 8px);
+          right: 22px;
           display: none;
           flex-direction: column;
           align-items: stretch;
-          gap: 0;
+          width: min(240px, calc(100% - 44px));
+          height: auto;
           max-height: min(70vh, 520px);
           overflow-y: auto;
-          padding: 8px 18px 18px;
-          border-bottom: 1px solid var(--line);
-          background: color-mix(in srgb, var(--bg) 92%, transparent);
-          box-shadow: 0 18px 40px -28px rgba(18, 19, 23, .35);
-          -webkit-backdrop-filter: blur(18px);
-          backdrop-filter: blur(18px);
-          -webkit-overflow-scrolling: touch;
+          padding: 6px;
+          border-radius: 24px;
+          overscroll-behavior: contain;
         }
 
         .nav.is-open .nav-links {
@@ -1111,25 +1010,14 @@
         }
 
         .nav-links a {
-          padding: 12px 6px;
-          border-bottom: 1px solid var(--line-soft);
+          flex: none;
+          min-height: 42px;
+          padding-inline: 14px;
           font-size: 15px;
         }
 
-        .nav-links a:last-child {
-          border-bottom: none;
-        }
-
-        .nav-links a::after {
-          display: none;
-        }
-
         .nav-logo {
-          max-width: calc(100% - 56px);
-          overflow: hidden;
-          font-size: 14px;
-          text-overflow: ellipsis;
-          white-space: nowrap;
+          padding-inline: 14px;
         }
       }
 
@@ -1138,10 +1026,13 @@
           --nav-h: 52px;
         }
 
-        .wrap,
-        .nav-inner {
+        .wrap {
           padding-right: max(16px, env(safe-area-inset-right));
           padding-left: max(16px, env(safe-area-inset-left));
+        }
+
+        .nav-links {
+          right: max(16px, env(safe-area-inset-right));
         }
 
         .intro {
@@ -1166,12 +1057,11 @@
         }
 
         .intro h1 {
-          margin-top: 8px;
+          justify-content: center;
           font-size: clamp(30px, 9vw, 38px);
           text-align: center;
         }
 
-        .eyebrow,
         .intro-interests,
         .intro-lead,
         .intro-bio {
@@ -1194,34 +1084,44 @@
           padding-left: 14px;
         }
 
-        .intro-lead {
-          margin-top: 28px;
-          margin-bottom: 18px;
+        .intro-interests {
+          column-gap: clamp(8px, 2.5vw, 14px);
+        }
+
+        .intro-interests span {
+          padding-inline: clamp(8px, 3vw, 16px);
+          font-size: clamp(14px, 4vw, 16px);
         }
 
         .intro-bio {
-          font-size: 13.5px;
+          font-size: 16px;
         }
 
         .intro-actions {
+          position: relative;
           justify-content: center;
-          gap: 8px 14px;
+          column-gap: 20px;
           margin-top: 14px;
         }
 
-        .intro-actions a,
-        .intro-actions .email-trigger {
-          font-size: 12.5px;
+        .email-contact {
+          position: static;
         }
 
-        .intro-actions a img,
+        .intro-actions > a,
+        .intro-actions .email-trigger {
+          min-height: 40px;
+          gap: 6px;
+          font-size: 15px;
+        }
+
+        .intro-actions > a img,
         .intro-actions .email-trigger img {
-          width: 15px;
-          height: 15px;
+          width: 19px;
+          height: 19px;
         }
 
         .email-popover {
-          right: auto;
           left: 50%;
           transform: translateX(-50%);
         }
@@ -1235,12 +1135,7 @@
           gap: 10px;
         }
 
-        .edu-item {
-          grid-template-columns: 1fr;
-          gap: 8px;
-          padding: 14px 0;
-        }
-
+        .edu-item,
         .exp-item {
           grid-template-columns: 1fr;
           gap: 8px;
@@ -1259,16 +1154,7 @@
           max-height: 54px;
         }
 
-        .edu-side {
-          order: -1;
-          align-items: flex-start;
-          flex-direction: row;
-          gap: 10px;
-          flex-wrap: wrap;
-          text-align: left;
-          white-space: normal;
-        }
-
+        .edu-side,
         .exp-side {
           order: -1;
           align-items: flex-start;
@@ -1285,30 +1171,18 @@
           padding: 12px 0;
         }
 
-        .pub-thumb,
-        .pub-thumb img,
-        .pub-thumb video,
         .pub-thumb-placeholder {
-          width: 104px;
-        }
-
-        .pub-thumb-placeholder {
-          min-height: 58px;
           padding: 8px;
           font-size: 9.5px;
         }
 
         .pub-title {
-          font-size: 15px;
+          font-size: 16px;
         }
 
         .pub-links {
-          gap: 4px 0;
-        }
-
-        .pub-link {
-          font-size: 12.5px;
-          padding-right: 8px;
+          gap: 4px 10px;
+          font-size: 14px;
         }
 
         .sec-head {
@@ -1316,7 +1190,11 @@
         }
 
         .sec-title {
-          font-size: 24px;
+          font-size: 28px;
+        }
+
+        .scholar-link {
+          font-size: 14px;
         }
 
         .footer-inner {
@@ -1332,31 +1210,22 @@
         }
 
         .reveal {
-          opacity: 1;
-          transform: none;
           transition: none;
         }
       }
     </style>
   </head>
   <body>
-    <nav class="nav" id="nav">
-      <div class="nav-blur" aria-hidden="true">
-        <div class="nav-blur-layer nav-blur-layer--1"></div>
-        <div class="nav-blur-layer nav-blur-layer--2"></div>
-        <div class="nav-blur-layer nav-blur-layer--3"></div>
-        <div class="nav-blur-layer nav-blur-layer--4"></div>
-        <div class="nav-blur-layer nav-blur-layer--5"></div>
-        <div class="nav-blur-fade"></div>
-      </div>
-      <div class="nav-inner">
-        <a class="nav-logo" href="#about">Haozhe Luo (罗昊哲)</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <div class="nav-inner wrap wrap-wide">
+        <a class="nav-logo" href="#about">Haozhe Luo <span lang="zh-CN">罗昊哲</span></a>
         <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
           <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
         </button>
         <div class="nav-links" id="nav-links">
           <a href="#about">About</a>
           <a href="#news">News</a>
+          <a href="#background">Background</a>
           <a href="#publications">Publications</a>
           <a href="#competitions">Competitions</a>
           <a href="Haozhe_Luo_cv.pdf">CV</a>
@@ -1365,23 +1234,22 @@
     </nav>
 
     <header class="intro" id="about">
-      <div class="wrap">
+      <div class="wrap wrap-wide">
         <div class="intro-grid">
           <div class="intro-copy">
-            <div class="eyebrow reveal reveal-d1">Personal Homepage</div>
-            <h1 class="reveal reveal-d1">Haozhe Luo <span class="cn">(罗昊哲)</span></h1>
+            <h1 class="reveal reveal-d1">Haozhe Luo <span class="cn" lang="zh-CN">罗昊哲</span></h1>
 
             <p class="intro-interests reveal reveal-d2" aria-label="Research interests">
               <span>Agentic AI</span>
-              <span>Reasoning</span>
               <span>Multimodal AI</span>
+              <span>Reasoning</span>
             </p>
 
-            <p class="intro-bio reveal reveal-d3">
-              I am a senior undergraduate student at Northeastern University.
-              My research interests include agentic AI, reasoning, and multimodal AI.
-              I am actively seeking PhD opportunities.
-            </p>
+            <div class="intro-bio reveal reveal-d3">
+              <p>I’m a final-year undergraduate at Northeastern University in China and a research intern at Zhejiang University, where I work with <a href="https://xuxiaogang.com/" target="_blank" rel="noopener noreferrer">Xiaogang Xu</a>.</p>
+              <p>In <a href="https://arxiv.org/abs/2608.20202" target="_blank" rel="noopener noreferrer">MemTrapBench</a>, we explored when memory can mislead language models.</p>
+              <p class="intro-lead">I now work on scene understanding for multimodal agents and 3D reconstruction.</p>
+            </div>
 
             <div class="intro-actions reveal reveal-d3">
               <div class="email-contact">
@@ -1436,78 +1304,88 @@
       </div>
     </section>
 
-    <section class="block" id="education">
-      <div class="wrap wrap-wide">
-        <div class="sec-head reveal">
-          <h2 class="sec-title">Education</h2>
+    <section id="background" aria-label="Background">
+      <section class="block" id="education">
+        <div class="wrap wrap-wide">
+          <div class="sec-head reveal">
+            <h2 class="sec-title">Education</h2>
+          </div>
+
+          <ul class="edu-list reveal">
+            <li class="edu-item">
+              <div class="edu-logo-box">
+                <img src="assets/files/institute/northeastern-university.png" alt="Northeastern University">
+              </div>
+              <div class="edu-main">
+                <div class="edu-school">Northeastern University (NEU)</div>
+                <div class="edu-dept">School of Computer and Communication Engineering</div>
+                <div class="edu-degree">B.Eng. Candidate in Communication Engineering</div>
+              </div>
+              <div class="edu-side">
+                <span>Sep. 2023 — Jun. 2027 (expected)</span>
+                <span class="edu-place">Qinhuangdao, China</span>
+              </div>
+            </li>
+          </ul>
         </div>
+      </section>
 
-        <ul class="edu-list reveal">
-          <li class="edu-item">
-            <div class="edu-logo-box">
-              <img src="assets/files/institute/northeastern-university.png" alt="Northeastern University">
-            </div>
-            <div class="edu-main">
-              <div class="edu-school">Northeastern University (NEU)</div>
-              <div class="edu-dept">School of Computer and Communication Engineering</div>
-              <div class="edu-degree">B.Eng. Candidate in Communication Engineering</div>
-            </div>
-            <div class="edu-side">
-              <span>Sep. 2023 — Jun. 2027 (expected)</span>
-              <span class="edu-place">Qinhuangdao, China</span>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
+      <section class="block soft" id="experience">
+        <div class="wrap wrap-wide">
+          <div class="sec-head reveal">
+            <h2 class="sec-title">Research Experience</h2>
+          </div>
 
-    <section class="block soft" id="experience">
-      <div class="wrap wrap-wide">
-        <div class="sec-head reveal">
-          <h2 class="sec-title">Research Experience</h2>
+          <ul class="exp-list reveal">
+            <li class="exp-item">
+              <div class="exp-logo-box">
+                <img src="assets/files/institute/zhejiang-university.webp" alt="Zhejiang University">
+              </div>
+              <div class="exp-main">
+                <div class="exp-org">ACES, Zhejiang University</div>
+                <div class="exp-role">Research Intern — Agentic AI and Multimodal Reasoning</div>
+                <div class="exp-advisor">Advisor: <a href="https://xuxiaogang.com/" target="_blank" rel="noopener noreferrer">Xiaogang Xu</a></div>
+              </div>
+              <div class="exp-side">
+                <span>Oct. 2026 — Present</span>
+                <span class="exp-place">Ningbo, China</span>
+              </div>
+            </li>
+            <li class="exp-item">
+              <div class="exp-logo-box">
+                <img src="assets/files/institute/zhejiang-university.webp" alt="Zhejiang University">
+              </div>
+              <div class="exp-main">
+                <div class="exp-org"><a href="https://github.com/zjunlp" target="_blank">ZJUNLP</a>, Zhejiang University</div>
+                <div class="exp-role">Research Intern — LLM Memory, AI Agents and Mechanistic Interpretability</div>
+                <div class="exp-advisor">Advisor: <a href="https://person.zju.edu.cn/ningyu" target="_blank" rel="noopener noreferrer">Ningyu Zhang</a></div>
+              </div>
+              <div class="exp-side">
+                <span>Jan. 2026 — Aug. 2026</span>
+                <span class="exp-place">Hangzhou, China</span>
+              </div>
+            </li>
+          </ul>
         </div>
-
-        <ul class="exp-list reveal">
-          <li class="exp-item">
-            <div class="exp-logo-box">
-              <img src="assets/files/institute/zhejiang-university.webp" alt="Zhejiang University">
-            </div>
-            <div class="exp-main">
-              <div class="exp-org">ACES, Zhejiang University</div>
-              <div class="exp-role">Research Intern — Agentic AI</div>
-              <div class="exp-advisor">Advisor: <a href="https://xuxiaogang.com/" target="_blank" rel="noopener noreferrer">Xiaogang Xu</a></div>
-            </div>
-            <div class="exp-side">
-              <span>Oct. 2026 — Present</span>
-              <span class="exp-place">Ningbo, China</span>
-            </div>
-          </li>
-          <li class="exp-item">
-            <div class="exp-logo-box">
-              <img src="assets/files/institute/zhejiang-university.webp" alt="Zhejiang University">
-            </div>
-            <div class="exp-main">
-              <div class="exp-org"><a href="https://github.com/zjunlp" target="_blank">ZJUNLP</a>, Zhejiang University</div>
-              <div class="exp-role">Research Intern — LLM Memory, AI Agents and Mechanistic Interpretability</div>
-              <div class="exp-advisor">Advisor: <a href="https://person.zju.edu.cn/ningyu" target="_blank" rel="noopener noreferrer">Ningyu Zhang</a></div>
-            </div>
-            <div class="exp-side">
-              <span>Jan. 2026 — Aug. 2026</span>
-              <span class="exp-place">Hangzhou, China</span>
-            </div>
-          </li>
-        </ul>
-      </div>
+      </section>
     </section>
 
     <section class="block" id="publications">
       <div class="wrap wrap-wide">
         <div class="sec-head reveal">
           <h2 class="sec-title">Publications</h2>
-          <a class="scholar-link" href="https://scholar.google.com/citations?user=hshLmacAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar →</a>
+          <a class="scholar-link" href="https://scholar.google.com/citations?user=hshLmacAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a>
         </div>
 
-        <div class="pub-group reveal">
+        <div class="pub-index">
+          <nav aria-label="Publication topics">
+            <a href="#agentic-ai">Agentic AI</a>
+            <a href="#multimodal-ai">Multimodal AI</a>
+            <a href="#reasoning-memory">Reasoning &amp; Memory</a>
+          </nav>
+        </div>
+
+        <div class="pub-group reveal" id="agentic-ai">
           <div class="pub-group-head">
             <h3 class="pub-group-title">Agentic AI</h3>
           </div>
@@ -1524,37 +1402,21 @@
                   <span class="authors-full" hidden>Mengru Wang<sup>*</sup>, Junfeng Fang<sup>*</sup>, Shuofei Qiao<sup>*</sup>, Zhenqian Xu, Haoming Xu, Haoxiong Wang, Shumin Deng, Linyi Yang, Xin Xu, Yunzhi Yao, Dan Zhang, Fei Shen, Zhixiang Cui, Buqiang Xu, <span class="self">Haozhe Luo</span>, Yunxiang Wei, Ningyu Zhang<sup>†</sup>, Julian McAuley, Tat Seng Chua, Huajun Chen<sup>†</sup></span>
                   <button type="button" class="pub-authors-detail-btn" aria-expanded="false">Detailed author list</button>
                 </div>
-                <div class="pub-venue"><span class="venue-name">Under Review</span></div>
-                <div class="pub-award">YSSNLP 2026 <span class="award-hl">Highlight Poster</span></div>
                 <div class="pub-links">
+                  <span class="pub-venue"><span class="venue-name">Under Review</span></span>
                   <a class="pub-link" href="http://mechanist.openkg.cn/#/" target="_blank" rel="noopener noreferrer">Project Page</a>
                   <a class="pub-link" href="https://arxiv.org/pdf/2608.12036" target="_blank" rel="noopener noreferrer">Paper</a>
                   <a class="pub-link" href="https://arxiv.org/abs/2608.12036" target="_blank" rel="noopener noreferrer">arXiv</a>
                   <a class="pub-link" href="https://github.com/zjunlp/Mechanist" target="_blank" rel="noopener noreferrer">Code</a>
                   <a class="pub-link" href="https://mp.weixin.qq.com/s/JlC55YGda5Ba_0TKDlxIgA" target="_blank" rel="noopener noreferrer">机器之心</a>
                 </div>
-              </div>
-            </li>
-            <li class="pub-item pub-item--lead">
-              <div class="pub-thumb">
-                <img src="assets/files/work/2026-memtrapbench-cover.png" alt="MemTrapBench overview" loading="lazy">
-              </div>
-              <div class="pub-body">
-                <div class="pub-title">MemTrapBench: Benchmarking Cognitive Traps in LLM Memory Use</div>
-                <div class="pub-authors">Mengru Wang*, <span class="self">Haozhe Luo*</span>, Zhenqian Xu, Zhixiang Cui, Haoming Xu, Qu Yang, Jizhan Fang, Junfeng Fang, Ningyu Zhang</div>
-                <div class="pub-venue"><span class="venue-name">Under Review</span></div>
-                <div class="pub-links">
-                  <a class="pub-link" href="https://arxiv.org/pdf/2608.20202" target="_blank" rel="noopener noreferrer">Paper</a>
-                  <a class="pub-link" href="https://arxiv.org/abs/2608.20202" target="_blank" rel="noopener noreferrer">arXiv</a>
-                  <a class="pub-link" href="https://github.com/zjunlp/MemTrapBench" target="_blank" rel="noopener noreferrer">Code</a>
-                  <a class="pub-link" href="https://x.com/godhearsw/status/2091309131353219197?s=46" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
-                </div>
+                <div class="pub-award">YSSNLP 2026 <span class="award-hl">Highlight Poster</span></div>
               </div>
             </li>
           </ul>
         </div>
 
-        <div class="pub-group reveal">
+        <div class="pub-group reveal" id="multimodal-ai">
           <div class="pub-group-head">
             <h3 class="pub-group-title">Multimodal AI</h3>
           </div>
@@ -1567,10 +1429,35 @@
               <div class="pub-body">
                 <div class="pub-title">SocialReasonBench: A Video-QA Benchmark for Social Reasoning with Counterfactual Narrative Videos</div>
                 <div class="pub-authors">Zheyu Huang, Zijing Shi, <span class="self">Haozhe Luo</span>, Huadong Tang, Mingyu Liu, Meng Fang, Ling Chen</div>
-                <div class="pub-venue"><span class="venue-name">EMNLP 2026</span> (findings)</div>
                 <div class="pub-links">
+                  <span class="pub-venue"><span class="venue-name">EMNLP 2026</span> (findings)</span>
                   <a class="pub-link" href="https://arxiv.org/pdf/2608.30716" target="_blank" rel="noopener noreferrer">Paper</a>
                   <a class="pub-link" href="https://arxiv.org/abs/2608.30716" target="_blank" rel="noopener noreferrer">arXiv</a>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="pub-group reveal" id="reasoning-memory">
+          <div class="pub-group-head">
+            <h3 class="pub-group-title">Reasoning &amp; Memory</h3>
+          </div>
+
+          <ul class="pub-list">
+            <li class="pub-item pub-item--lead">
+              <div class="pub-thumb">
+                <img src="assets/files/work/2026-memtrapbench-cover.png" alt="MemTrapBench overview" loading="lazy">
+              </div>
+              <div class="pub-body">
+                <div class="pub-title">MemTrapBench: Benchmarking Cognitive Traps in LLM Memory Use</div>
+                <div class="pub-authors">Mengru Wang*, <span class="self">Haozhe Luo*</span>, Zhenqian Xu, Zhixiang Cui, Haoming Xu, Qu Yang, Jizhan Fang, Junfeng Fang, Ningyu Zhang</div>
+                <div class="pub-links">
+                  <span class="pub-venue"><span class="venue-name">Under Review</span></span>
+                  <a class="pub-link" href="https://arxiv.org/pdf/2608.20202" target="_blank" rel="noopener noreferrer">Paper</a>
+                  <a class="pub-link" href="https://arxiv.org/abs/2608.20202" target="_blank" rel="noopener noreferrer">arXiv</a>
+                  <a class="pub-link" href="https://github.com/zjunlp/MemTrapBench" target="_blank" rel="noopener noreferrer">Code</a>
+                  <a class="pub-link" href="https://x.com/godhearsw/status/2091309131353219197?s=46" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
                 </div>
               </div>
             </li>
@@ -1581,8 +1468,8 @@
               <div class="pub-body">
                 <div class="pub-title">Beyond Survival: Evaluating LLMs in Social Deduction Games with Human-Aligned Strategies</div>
                 <div class="pub-authors">Zirui Song, Yuan Huang, Junchang Liu, <span class="self">Haozhe Luo</span>, Chenxi Wang, Lang Gao, Zixiang Xu, Mingfei Han, Xiaojun Chang, Xiuying Chen</div>
-                <div class="pub-venue"><span class="venue-name">EMNLP 2026</span> (main)</div>
                 <div class="pub-links">
+                  <span class="pub-venue"><span class="venue-name">EMNLP 2026</span> (main)</span>
                   <a class="pub-link" href="https://arxiv.org/pdf/2510.11389" target="_blank" rel="noopener noreferrer">Paper</a>
                   <a class="pub-link" href="https://arxiv.org/abs/2510.11389" target="_blank" rel="noopener noreferrer">arXiv</a>
                   <a class="pub-link" href="https://github.com/ZiruiSongBest/WereBench" target="_blank" rel="noopener noreferrer">Code</a>
@@ -1614,7 +1501,7 @@
     <footer>
       <div class="wrap wrap-wide footer-inner">
         <span>© Haozhe Luo · 罗昊哲</span>
-        <span>Latest updated Sep. 2026</span>
+        <span>Last updated Dec. 2026</span>
       </div>
     </footer>
 
@@ -1686,22 +1573,26 @@
         });
       });
 
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.06, rootMargin: "0px 0px -30px 0px" });
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove("pending");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.06, rootMargin: "0px 0px -30px 0px" });
 
-      document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+        document.querySelectorAll(".reveal").forEach(el => {
+          el.classList.add("pending");
+          io.observe(el);
+        });
+      }
 
       (function initMobileNav() {
         const nav = document.getElementById("nav");
         const toggle = document.getElementById("nav-toggle");
-        const links = document.getElementById("nav-links");
-        if (!nav || !toggle || !links) return;
+        if (!nav || !toggle) return;
 
         const setOpen = open => {
           nav.classList.toggle("is-open", open);
@@ -1711,46 +1602,65 @@
         };
 
         toggle.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
-        links.querySelectorAll("a").forEach(link => {
+        nav.querySelectorAll("a").forEach(link => {
           link.addEventListener("click", () => setOpen(false));
         });
+        document.addEventListener("click", event => {
+          if (nav.classList.contains("is-open") && !nav.contains(event.target)) setOpen(false);
+        });
         document.addEventListener("keydown", event => {
-          if (event.key === "Escape") setOpen(false);
+          if (event.key === "Escape" && nav.classList.contains("is-open")) {
+            setOpen(false);
+            toggle.focus();
+          }
         });
         window.addEventListener("resize", () => {
           if (window.innerWidth > 860) setOpen(false);
         }, { passive: true });
       })();
 
-      (function initNavActive() {
-        const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+      function initNavActive(selector, offset) {
+        const links = [...document.querySelectorAll(selector)];
         const map = links.map(link => {
           const id = link.getAttribute("href").slice(1);
           return { link, el: document.getElementById(id) };
         }).filter(item => item.el);
 
-        const docTop = el => el.getBoundingClientRect().top + window.scrollY;
+        let activeLink = null;
 
         const setActive = () => {
           if (!map.length) return;
           const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 56;
-          const y = window.scrollY + navH + 28;
-          const ordered = [...map].sort((a, b) => docTop(a.el) - docTop(b.el));
-          let current = ordered[0].link;
-          for (const item of ordered) {
-            if (docTop(item.el) <= y) current = item.link;
+          let current = map[0].link;
+          for (const item of map) {
+            if (item.el.getBoundingClientRect().top <= navH + offset) current = item.link;
             else break;
           }
           const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
-          if (atBottom) current = ordered[ordered.length - 1].link;
-          links.forEach(link => link.classList.toggle("is-active", link === current));
+          if (atBottom) {
+            // A short last section can prevent a topic anchor from reaching the top.
+            const target = document.getElementById(location.hash.slice(1));
+            const selected = target && target.getBoundingClientRect().top >= navH
+              ? map.find(item => item.el.contains(target) || target.contains(item.el))
+              : null;
+            current = (selected ?? map[map.length - 1]).link;
+          }
+          if (current === activeLink) return;
+          activeLink?.classList.remove("is-active");
+          activeLink?.removeAttribute("aria-current");
+          current.classList.add("is-active");
+          current.setAttribute("aria-current", "location");
+          activeLink = current;
         };
 
         window.addEventListener("scroll", setActive, { passive: true });
         window.addEventListener("resize", setActive, { passive: true });
         window.addEventListener("hashchange", setActive);
         setActive();
-      })();
+      }
+
+      initNavActive('.nav-links a[href^="#"]', 28);
+      initNavActive('.pub-index a', 140);
     </script>
   </body>
 </html>
